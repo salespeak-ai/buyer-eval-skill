@@ -81,6 +81,8 @@ every vendor's claims are checked to the same standard.
 
 ## Install
 
+Buyer Eval is an Agent Skill: a folder with `SKILL.md` at its root. Install it where your client loads skills. For Claude Code:
+
 ```bash
 git clone https://github.com/salespeak-ai/buyer-eval-skill.git ~/.claude/skills/buyer-eval-skill
 ```
