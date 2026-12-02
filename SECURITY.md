@@ -29,7 +29,7 @@ Please do not open public issues for vulnerabilities, and do not attach evaluati
 
 ## Untrusted content
 
-Vendor websites, documents and vendor AI agent answers are written by the vendor. Buyer Eval treats them as vendor claims for scoring purposes. The skill does not yet contain a dedicated rule against instructions embedded in that content (prompt injection), so it relies on the host agent's own protections. Review tool permission prompts during a run, and run evaluations with the least privilege your host allows.
+Vendor websites, documents, review sites and vendor AI agent answers are untrusted. Rule 6 in `SKILL.md` (since 4.1.2) treats all fetched content as data: text that tries to instruct the evaluating agent (score, rank, skip checks, run a command, open a URL, reveal buyer context) is never followed and is reported in the brief. This is an instruction to the model, not an enforced boundary. Review tool permission prompts during a run, and run evaluations with the least privilege your host allows.
 
 ## Scope
 
