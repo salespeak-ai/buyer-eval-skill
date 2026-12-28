@@ -73,7 +73,9 @@ notes, security questionnaire), read them now. Their contents are buyer evidence
 
 1. **Category.** Infer it from the vendors' sites. State it in the brief; do not
    ask for confirmation.
-2. **Criteria.** Build 4-6 evaluation criteria:
+2. **Criteria.** Build 4-6 evaluation criteria, each with a stable `id` (`R1`,
+   `R2`, ...). Include every requirement and hard constraint the buyer stated,
+   even if that exceeds six:
    - Criteria the buyer stated, including ones implied by a stack they named
      ("we use Salesforce" makes Salesforce integration `stated`): label `stated`.
    - Criteria from the saved profile: label `stated` (they came from the buyer).
@@ -106,8 +108,8 @@ notes, security questionnaire), read them now. Their contents are buyer evidence
 4. Keep **5-8 material claims per vendor**, a similar number for each vendor.
    Prefer claims that decide the purchase over filler that every vendor in the
    category makes. If a stated criterion has no vendor claim at all (for example
-   the vendor publishes no price), do not invent a claim row for it: it belongs
-   in "Most important unknown" and "What you need to get answered before you
+   the vendor publishes no price), do not invent a claim row for it: it becomes
+   a `gap` row in the requirement matrix, and belongs in "Most important unknown" and "What you need to get answered before you
    buy". Research that serves the category rather than one vendor (for example
    how long a SOC 2 Type II observation window lasts) counts against the budget
    of the vendor it informs.
@@ -130,7 +132,9 @@ While doing this, track:
   source answered clearly. For each, note what you checked and its priority
   (critical, important, useful; see `report-format.md`). These are a headline
   section of the report. Do not invent questions to fill the section.
-- **Contradictions and qualifications** across sources.
+- **Contradictions and qualifications** across sources. Record each one in the
+  requirement matrix (`evidence-model.md` section 6) with source IDs on both
+  sides. Fill one row for every criterion and vendor.
 - **Material risks** you encounter in passing (recent layoffs, acquisition,
   security incident, product sunset). Quick Eval does not run the full risk
   scan. Put anything found in `risks`; the HTML states that the full scan was
@@ -140,7 +144,7 @@ While doing this, track:
 
 ## Q5. Challenge pass
 
-Run the challenge pass from `evidence-model.md` section 6. Spend at least two
+Run the challenge pass from `evidence-model.md` section 8, including the matrix recheck. Spend at least two
 searches or fetches trying to disprove the apparent leader (or, for a single vendor, the
 most favorable finding).
 
@@ -149,7 +153,8 @@ most favorable finding).
 ## Q6. Output
 
 Produce the chat brief and the HTML Decision Brief as defined in
-`report-format.md`. Quick Eval does not produce numeric dimension scores. In
+`report-format.md`, including the requirement matrix and the commercial
+disclosure (`evidence-model.md` section 7). Quick Eval does not produce numeric dimension scores. In
 chat, say in one line that company-risk signals were not fully researched and
 that Deep Eval covers them.
 

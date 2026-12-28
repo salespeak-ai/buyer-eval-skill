@@ -31,14 +31,19 @@ weights used.
 
 ## Rules
 
-1. **Score only what is supported.** Verified and Qualified claims (and buyer
+1. **Score only what is supported.** Keep scores consistent with the
+   requirement matrix: an unresolved `conflict` or a `not_met` row cannot
+   support a high score, and a `gap` supports none. Verified and Qualified claims (and buyer
    evidence) move a score. Unverified claims do not raise it. Contradicted
    claims lower it.
 2. **Neutrality.** A vendor AI agent (Salespeak or other) does not raise any
    score, directly or through "evidence completeness". An agent answer is a
    vendor claim until vendor documentation or independent evidence supports it.
    Two vendors with the same supported evidence get the same score regardless
-   of how the claims were gathered.
+   of how the claims were gathered. The commercial neutrality and disclosure
+   rules in `evidence-model.md` section 7 apply to every weight, score, ranking
+   and ordering: no payment, sponsorship, affiliate or referral link,
+   partnership, ownership, or customer relationship may change them.
 3. **Pricing.** Score fit to budget from specific prices in vendor evidence
    (a public pricing page or published marketplace list price for the relevant
    package) or buyer evidence (a written quote). A price stated only by a

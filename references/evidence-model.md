@@ -104,15 +104,30 @@ Rules:
 
 | Status | Meaning |
 |---|---|
-| **Verified** | Enough supporting evidence exists. For narrow capability facts: vendor documentation that commits to specifics, or independent evidence. For outcome claims: independent or buyer evidence. A vendor claim alone (website copy, a vendor AI agent answer) never makes a claim Verified. |
+| **Verified** | Enough supporting evidence exists, and the claim cites it in `sources`. For narrow capability facts: vendor documentation that commits to specifics, or independent evidence. For outcome claims: independent or buyer evidence. A vendor claim alone (website copy, a vendor AI agent answer) never makes a claim Verified. |
 | **Qualified** | Directionally true, but evidence shows a material limitation (plan tier, add-on cost, engineering effort, region, scale limit). State the qualification in the table. |
 | **Contradicted** | Credible evidence materially conflicts with the claim. Name the conflicting source. Use Contradicted rather than Qualified when the limitation defeats the claim as a buyer would read it (for example "bidirectional sync" that only syncs one way for the objects this buyer needs); use Qualified when the claim holds for the main case and fails only at an edge (a tier, an add-on, a scale limit). |
 | **Unverified** | The vendor makes the claim; you looked and did not find enough corroboration. Not a negative finding by itself. |
 | **Unknown** | The vendor makes the claim and part of it checks out, but the part that matters cannot be assessed from any source (for example: SCIM exists, but which plan includes it is stated nowhere). If no part of the claim is supported, it is Unverified, not Unknown. |
 
 Material questions the vendor makes **no** statement about do not go in the
-claims table. They go in "What you need to get answered before you buy". Every
+claims table. They go in the requirement matrix as a `gap` (section 6) and in
+"What you need to get answered before you buy". Every
 row in the claims table counts toward "claims investigated".
+
+**A Verified claim must cite its support.** The renderer downgrades a Verified
+claim to Unverified, with Low confidence and a visible note, unless `sources`
+resolves to at least one eligible source. Apply the same test before writing the
+chat brief:
+
+- The source is in the report's `sources` list under a unique ID, with a title or
+  a URL. `claim_source` is free text and never counts.
+- `independent` and `buyer` sources are eligible. `vendor` sources are eligible
+  only when the basis is `vendor_docs`, `vendor_and_independent`, or `mixed`.
+  `competitor` sources, and sources with no type, never are.
+- The basis matches: `independent` and `vendor_and_independent` need an
+  independent source, `buyer` needs a buyer source, `vendor_docs` needs a vendor
+  source.
 
 ## 3a. Evidence basis (shown for every claim)
 
@@ -200,7 +215,97 @@ contract), rate it on what is known and name the dependency.
 
 ---
 
-## 6. Challenge pass (run before final output)
+## 6. Requirement matrix
+
+The claims table starts from what vendors say. The matrix starts from what the
+buyer needs, so a requirement no vendor mentions stays visible. Write one row in
+`requirement_matrix` for every criterion and vendor pair, in both modes and for a
+single vendor.
+
+| Status | Meaning | Required |
+|---|---|---|
+| `aligned` | Evidence indicates the vendor meets the requirement | At least one supporting source; no unresolved contradiction |
+| `partial` | Meets the requirement with a material limit, such as a plan tier or add-on | At least one supporting source, and a `summary` that explains the limit |
+| `conflict` | Credible sources disagree about the requirement | At least one contradiction with cited sources on both sides |
+| `not_met` | Credible evidence indicates the vendor does not meet the requirement | At least one conflicting source |
+| `gap` | No usable or sufficient evidence to assess the requirement | `checked` and `follow_up`; evidence lists may be empty |
+
+Rules:
+
+- Compare every vendor against every criterion. Do not omit a row because the
+  vendor made no claim.
+- **Record a contradiction** whenever two credible sources make incompatible
+  statements about the same requirement, including two sources from the same
+  vendor. Cite at least one source ID on **each** side. If the vendor's original
+  statement is one side, add it to the top-level `sources` so it has an ID.
+- A vendor's marketing statement counts as one side. If a single independent
+  account disputes it and nothing explains the difference, that is an unresolved
+  `conflict`, not `not_met`.
+- A mismatch that does not affect the requirement (four weeks claimed, five
+  reported, eight allowed) goes in the `summary`, not in `contradictions`.
+- `resolution` is `unresolved` or `resolved`. A resolved contradiction explains
+  which evidence prevails and why, using the hierarchy in section 2. Keep
+  resolved contradictions in the row.
+- Competitor content and search snippets remain leads only. They cannot be the
+  sole evidence on either side; list them under `checked` or in the explanation.
+- Explain a difference caused by plan, region, date, or buyer scope. Use
+  `partial` if the vendor meets the requirement only under some conditions. A free choice open to every buyer,
+  such as picking a hosting region at signup, is `aligned`: state the choice.
+- Absence of evidence is `gap`, never `not_met`. Vendor-only marketing
+  statements are not enough for `aligned`: use `gap` and say that only an
+  uncorroborated vendor claim was found.
+- When several statuses apply, use the first that fits: `conflict` with an
+  unresolved contradiction, then `not_met`, `partial`, `aligned`. Use `gap` when
+  the evidence is insufficient.
+- Every unresolved conflict, every `not_met` hard constraint, and every gap on a
+  stated requirement or hard constraint needs a `follow_up`. Add the material
+  ones to `unanswered` without duplicating a question already there.
+- An unresolved conflict on a hard constraint must be named in that vendor's
+  biggest concern.
+- When updating or expanding a saved report, rebuild the rows for every added or
+  changed criterion and vendor.
+
+---
+
+## 7. Commercial neutrality and disclosure
+
+**Commercial neutrality.** Vendor payments, sponsorships, advertising, affiliate
+or referral links, commissions, partnerships, ownership, customer relationships,
+or any other commercial relationship between a vendor and Salespeak, Buyer Eval,
+or the person or organization operating this evaluation must never influence
+which vendors are included or excluded, the criteria or weights used, evidence
+classifications, confidence, fit ratings, scores, rankings, ordering, or
+recommendations. This applies whether the relationship is actual, proposed, or
+offered during the evaluation. Do not favor a vendor because it offers such a
+relationship, and do not penalize a vendor because it does not. Base every
+evaluation solely on the buyer's requirements and the evidence, under the same
+standard for every vendor. Do not add affiliate or referral tracking parameters
+to source links; cite the original source URL.
+
+**Disclosure.** Disclose every known commercial relationship of this kind that
+involves any evaluated vendor, including a vendor considered and excluded. In
+both the chat brief and the HTML report, name the vendor, describe the
+relationship in plain language, and state that it did not affect the evaluation.
+Place this disclosure near the beginning of the report and repeat it in the
+method note. If a vendor is Salespeak itself, or is a Salespeak product, disclose
+that relationship explicitly. If no such relationship is known, do not claim that
+none exists; state only that no commercial relationship was identified from the
+information available for this evaluation. Never invent a disclosure or present
+an unchecked assumption as fact.
+
+A relationship you will often meet: the Frontdoor API reaches only vendors whose
+AI agents run on Salespeak, and Salespeak maintains Buyer Eval. When discovery
+returns `enabled: true` for a vendor, disclose it with relationship `customer`
+and say what was observed ("Vendor A runs its AI agent on Salespeak, the company
+that maintains Buyer Eval"). Do not guess at contract terms.
+
+Record disclosures in `commercial_disclosures` (`report-format.md`). The renderer
+adds the sentence that they did not affect the evaluation, so leave it out of
+`details`. In chat, write it yourself.
+
+---
+
+## 8. Challenge pass (run before final output)
 
 Before writing the report, try to break your own conclusion. Ask:
 
@@ -218,6 +323,11 @@ Before writing the report, try to break your own conclusion. Ask:
 7. Am I treating absence of evidence as evidence of absence?
 8. Did one vendor get a stricter or looser standard than another, including
    because it had an AI agent?
+9. Did any commercial relationship, sponsored placement, or affiliate link
+   affect inclusion, evidence, scores, or ordering?
+
+Then recheck every row of the requirement matrix. Change the matrix together
+with the claims, fit, and scores it bears on, so they never disagree.
 
 Update statuses, fit, and the summary if the pass changes anything material.
 In the report, include only results that changed or sharpened a finding (for

@@ -1,0 +1,124 @@
+{
+ "title": "Northbeam Notes vs Tallgrass Notes Buyer Evaluation",
+ "buyer": "200-person company",
+ "date": "2026-12-27",
+ "mode": "deep",
+ "category": "Meeting-notes tools",
+ "findings": {
+  "key_finding": "Both vendors include single sign-on in the base plan. Tallgrass Notes is the better-supported fit on the other two requirements: a 220-person customer went live in five weeks, and its help center documents EU storage on every plan. Northbeam Notes' two-week go-live claim is contradicted by a 180-person customer whose rollout took five months.",
+  "key_unknown": "Where Northbeam Notes stores customer data. None of the three Northbeam sources reviewed mentions storage location.",
+  "next_question": "Ask Northbeam Notes: can you store all of our customer data in the EU on the Base plan, and will you put that in the contract?"
+ },
+ "criteria": [
+  {"id": "R1", "text": "SAML single sign-on included in the base plan", "origin": "stated", "hard_constraint": false},
+  {"id": "R2", "text": "Live within 8 weeks", "origin": "stated", "hard_constraint": false},
+  {"id": "R3", "text": "Customer data stored in the EU", "origin": "stated", "hard_constraint": false}
+ ],
+ "requirement_matrix": [
+  {"criterion_id": "R1", "vendor": "Northbeam Notes", "status": "aligned",
+   "summary": "Admin documentation includes SAML single sign-on in the Base plan at no extra charge, and a Base plan customer reports single sign-on working well.",
+   "supporting": [
+    {"source_id": 2, "statement": "SAML single sign-on is available on the Base, Team and Enterprise plans at no extra charge."},
+    {"source_id": 3, "statement": "Single sign-on has worked well on our Base plan since then."}],
+   "conflicting": [], "contradictions": [],
+   "checked": "Product page, admin documentation, one customer review", "follow_up": ""},
+  {"criterion_id": "R1", "vendor": "Tallgrass Notes", "status": "aligned",
+   "summary": "The help center includes SAML single sign-on in the Starter plan, and a Starter plan customer reports signing in through Entra ID.",
+   "supporting": [
+    {"source_id": 5, "statement": "SAML single sign-on is included in the Starter, Growth and Enterprise plans."},
+    {"source_id": 6, "statement": "We sign in through Entra ID on the Starter plan."}],
+   "conflicting": [], "contradictions": [],
+   "checked": "Product page, help center, one customer review", "follow_up": ""},
+  {"criterion_id": "R2", "vendor": "Northbeam Notes", "status": "conflict",
+   "summary": "The product page says two weeks. A 180-person customer on the standard package reports five months, well past the 8-week target.",
+   "supporting": [{"source_id": 1, "statement": "Customers go live in two weeks."}],
+   "conflicting": [{"source_id": 3, "statement": "Rollout took five months from signature to go-live, mostly calendar and identity setup."}],
+   "contradictions": [
+    {"side_a": {"source_ids": [1], "statement": "Customers go live in two weeks."},
+     "side_b": {"source_ids": [3], "statement": "Rollout of the standard package took five months from signature to go-live."},
+     "resolution": "unresolved",
+     "explanation": "The customer account is the stronger evidence, since the two-week figure is marketing copy. It is still one account, and no source shows whether five months is typical or how much of the delay was on the customer's side."}],
+   "checked": "Product page, admin documentation, one customer review",
+   "follow_up": "What was the median time from signature to go-live for your last five customers of about 200 people, and what caused the longest one?"},
+  {"criterion_id": "R2", "vendor": "Tallgrass Notes", "status": "aligned",
+   "summary": "A 220-person customer went live in five weeks on a standard rollout. That is a week longer than the vendor states and inside the 8-week target.",
+   "supporting": [
+    {"source_id": 6, "statement": "Standard rollout, live in five weeks."},
+    {"source_id": 4, "statement": "A standard rollout takes four weeks."}],
+   "conflicting": [], "contradictions": [],
+   "checked": "Product page, help center, one customer review",
+   "follow_up": "Which references of about 200 people can confirm their go-live time?"},
+  {"criterion_id": "R3", "vendor": "Northbeam Notes", "status": "gap",
+   "summary": "No Northbeam source reviewed says where customer data is stored.",
+   "supporting": [], "conflicting": [], "contradictions": [],
+   "checked": "Product page, admin documentation (single sign-on page), one customer review",
+   "follow_up": "Where is customer data stored, and is an EU region available on the Base plan?"},
+  {"criterion_id": "R3", "vendor": "Tallgrass Notes", "status": "aligned",
+   "summary": "The help center says data is stored in Frankfurt for customers who choose the EU region at signup, on every plan. A customer reports choosing the EU region. You must select it at signup.",
+   "supporting": [
+    {"source_id": 5, "statement": "Customer data is stored in Frankfurt, Germany for all customers who choose the EU region at signup. The EU region is available on every plan."},
+    {"source_id": 6, "statement": "We chose the EU region."}],
+   "conflicting": [], "contradictions": [],
+   "checked": "Product page, help center, one customer review",
+   "follow_up": "Does the EU region also cover backups and any subprocessors that handle meeting content?"}
+ ],
+ "vendors": [
+  {"name": "Northbeam Notes", "domain": "northbeam.example", "fit": "Moderate", "confidence": "Medium",
+   "strongest": "Single sign-on in the Base plan at no extra charge, documented and confirmed by a customer",
+   "concern": "No source reviewed says where customer data is stored, so the EU requirement cannot be assessed. The one customer account of a rollout describes five months against an 8-week target.",
+   "summary": "Northbeam meets the single sign-on requirement. Its two-week go-live claim conflicts with a 180-person customer's five-month rollout, so the 8-week target is in doubt. EU storage could not be assessed. No vendor AI agent was found.",
+   "agent_channel": "none"},
+  {"name": "Tallgrass Notes", "domain": "tallgrass.example", "fit": "Strong", "confidence": "Medium",
+   "strongest": "Evidence supports all three stated requirements, including EU storage on every plan",
+   "concern": "Rollout speed rests on one customer account, and the EU region has to be chosen at signup.",
+   "summary": "Tallgrass documents single sign-on and EU storage on its Starter plan, and a 220-person customer's account is consistent with both. That customer went live in five weeks, inside the 8-week target but a week over the vendor's figure. No vendor AI agent was found.",
+   "agent_channel": "none"}
+ ],
+ "claims": [
+  {"vendor": "Northbeam Notes", "claim": "SAML single sign-on is included in every plan", "claim_source": "Vendor website (product page)",
+   "evidence": "Admin documentation lists SAML single sign-on on the Base, Team and Enterprise plans \"at no extra charge\". A 180-person customer reports single sign-on working well on the Base plan.",
+   "basis": "vendor_and_independent", "status": "Verified", "confidence": "High", "sources": [2, 3]},
+  {"vendor": "Northbeam Notes", "claim": "Customers go live in two weeks", "claim_source": "Vendor website (product page)",
+   "evidence": "A 180-person customer that bought the standard package reports five months from signature to go-live, mostly calendar and identity setup. This is one account; no source supports two weeks.",
+   "basis": "independent", "status": "Contradicted", "confidence": "Medium", "sources": [3]},
+  {"vendor": "Tallgrass Notes", "claim": "SAML single sign-on is included in every plan", "claim_source": "Vendor website (product page)",
+   "evidence": "The help center lists SAML single sign-on in the Starter, Growth and Enterprise plans. A 220-person customer reports signing in through Entra ID on the Starter plan.",
+   "basis": "vendor_and_independent", "status": "Verified", "confidence": "High", "sources": [5, 6]},
+  {"vendor": "Tallgrass Notes", "claim": "A standard rollout takes four weeks", "claim_source": "Vendor website (product page)",
+   "evidence": "A 220-person customer reports a standard rollout, live in five weeks. The claim is close, but the only account found ran a week longer.",
+   "basis": "independent", "status": "Qualified", "confidence": "Medium", "sources": [6]}
+ ],
+ "could_change": [
+  "If Northbeam Notes confirms EU storage on the Base plan in writing, its EU requirement moves from a gap to met. If it cannot, it misses a stated requirement and its fit moves to Weak.",
+  "If Northbeam Notes provides references of about 200 people who went live within 8 weeks, the five-month account looks like an exception and its fit improves.",
+  "If other Tallgrass Notes customers of this size report rollouts beyond 8 weeks, its main advantage over Northbeam Notes on timing weakens."
+ ],
+ "unanswered": [
+  {"question": "Where is customer data stored, and can all of it be kept in the EU on the Base plan?", "why": "EU storage is a stated requirement and no source addresses it.", "checked": "Product page, admin documentation (single sign-on page), one customer review", "vendor": "Northbeam Notes", "priority": "critical"},
+  {"question": "What was the median time from signature to go-live for your last five customers of about 200 people, and what caused the longest one?", "why": "You need to be live within 8 weeks. The vendor says two weeks; a 180-person customer reports five months.", "checked": "Product page, admin documentation, one customer review", "vendor": "Northbeam Notes", "priority": "important"},
+  {"question": "Does the EU region also cover backups and any subprocessors that handle meeting content?", "why": "The help center says customer data is stored in Frankfurt but does not mention backups or subprocessors.", "checked": "Help center, product page, one customer review", "vendor": "Tallgrass Notes", "priority": "important"}
+ ],
+ "demo_questions": [
+  {"vendor": "Northbeam Notes", "question": "Show where an admin sees or sets the data storage region.", "listen_for": "A named EU location available on the Base plan, not a roadmap item or an Enterprise-only option."},
+  {"vendor": "Northbeam Notes", "question": "Walk through the calendar and identity setup for a 200-person company, step by step.", "listen_for": "Who does each step and how long it takes. One customer said these two steps took most of a five-month rollout."},
+  {"vendor": "Northbeam Notes", "question": "Which two customers of our size went live in under 8 weeks, and can we speak to them?", "listen_for": "Named references with dates from signature to go-live."},
+  {"vendor": "Tallgrass Notes", "question": "Show the EU region choice at signup. Can it be changed later?", "listen_for": "Whether a wrong choice at signup means a migration or a new account."},
+  {"vendor": "Tallgrass Notes", "question": "What does a standard rollout include, and what usually pushes it past four weeks?", "listen_for": "Specific causes and buyer-side tasks. The one customer account found took five weeks."},
+  {"vendor": "Tallgrass Notes", "question": "Set up SAML single sign-on on a Starter plan account.", "listen_for": "No upgrade prompt or added charge."}
+ ],
+ "risks": [],
+ "scores": [
+  {"vendor": "Northbeam Notes", "dimension": "Product Fit", "weight": 60, "score": 2, "note": "Two-week go-live claim contradicted by a five-month customer rollout against an 8-week target [3]. Note-taking features were not assessed."},
+  {"vendor": "Northbeam Notes", "dimension": "Security & Compliance", "weight": 40, "score": 3, "note": "Single sign-on on the Base plan is verified [2][3]; data storage location is a gap and earns no credit."},
+  {"vendor": "Tallgrass Notes", "dimension": "Product Fit", "weight": 60, "score": 4, "note": "Customer of similar size live in five weeks, inside the 8-week target [6]. Note-taking features were not assessed."},
+  {"vendor": "Tallgrass Notes", "dimension": "Security & Compliance", "weight": 40, "score": 4, "note": "Single sign-on on the Starter plan is verified [5][6]; EU storage is documented on every plan [5]."}
+ ],
+ "sources": [
+  {"id": 1, "title": "Northbeam Notes product page", "url": "https://northbeam.example/product", "type": "vendor"},
+  {"id": 2, "title": "Northbeam Notes admin documentation: single sign-on", "url": "https://docs.northbeam.example/admin/sso", "type": "vendor"},
+  {"id": 3, "title": "Northbeam Notes customer review, IT manager, 180-person company, June 2026", "url": "https://reviews.example/northbeam/4412", "type": "independent"},
+  {"id": 4, "title": "Tallgrass Notes product page", "url": "https://tallgrass.example/product", "type": "vendor"},
+  {"id": 5, "title": "Tallgrass Notes help center: security", "url": "https://help.tallgrass.example/security", "type": "vendor"},
+  {"id": 6, "title": "Tallgrass Notes customer review, operations lead, 220-person company, August 2026", "url": "https://reviews.example/tallgrass/2087", "type": "independent"}
+ ]
+}

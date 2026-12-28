@@ -7,7 +7,8 @@ Also load: `evidence-model.md`, `frontdoor-api.md`, `report-format.md`, `scoring
 
 If a Quick Eval report JSON exists from this conversation (or the buyer points
 to one in `~/buyer-eval-reports/`), start from it: keep its claims and sources,
-and deepen rather than redo.
+and deepen rather than redo. If it has no `requirement_matrix`, give its criteria
+ids and build one.
 
 Deep Eval talks to the buyer twice before the brief: D1 and D3, one message
 each. Expect roughly 20-40 minutes.
@@ -43,6 +44,8 @@ one message:
   Reason about which dimensions matter most, what "good" looks like, the most
   common post-purchase failure modes, category-specific differentiators,
   dimension weights for this buyer, and pricing benchmarks for the buyer's size.
+- **Criteria:** give each one a stable `id`. Include every stated requirement and
+  mark hard constraints with `hard_constraint: true`.
 - **Constraint check:** light check of each vendor against the hard constraints
   (website, trust page, docs). Note apparent failures with evidence.
 
@@ -81,7 +84,7 @@ Examples (illustrative; reason about each category dynamically):
 **What the agent does with the answers:**
 
 - Updates dimension weights if the answer shifts what matters most (e.g. multi-entity consolidation → increase Integration weight)
-- Adds the answer as a specific evaluation criterion in the relevant dimension (e.g. "must support automated M&A asset discovery" added to Product Fit)
+- Adds the answer as a specific evaluation criterion, with its own `id` and matrix rows, in the relevant dimension (e.g. "must support automated M&A asset discovery" added to Product Fit)
 - Adjusts the due diligence question bank to probe the specific area in vendor conversations (e.g. ask the vendor AI agent specifically about multi-entity consolidation rather than generic reporting)
 - Saves reusable answers to the buyer profile at the end of the run
 
@@ -226,6 +229,9 @@ in `evidence-model.md` (sections 3, 3a, 4). The source tiers above describe reli
 type; the type (vendor, independent, buyer) decides what a claim can be
 verified by.
 
+Fill the requirement matrix (`evidence-model.md` section 6): one row for every
+criterion and vendor, with source IDs on both sides of each contradiction.
+
 ## D6. Risk signals
 
 Research for every vendor, regardless of agent availability, and report each
@@ -252,19 +258,22 @@ Blocked sources (for example Glassdoor) are gaps, not clean results.
 
 ## D7. Score
 
-Score each vendor per `scoring.md`.
+Score each vendor per `scoring.md`. The commercial neutrality rule in
+`evidence-model.md` section 7 applies to weights, scores and order.
 
 ## D8. Challenge pass
 
-Run `evidence-model.md` section 6. In Deep Eval, spend at least four searches
+Run `evidence-model.md` section 8, including the matrix recheck. In Deep Eval, spend at least four searches
 trying to disprove the leading conclusion, and re-ask vendor agents about any
 material contradiction if a conversation is available.
 
 ## D9. Output
 
 Produce the chat brief and HTML Decision Brief per `report-format.md`, with
-`mode: "deep"`, plus `risks` and `scores`. Continue with SKILL.md section 5.
+`mode: "deep"`, plus `risks` and `scores`. Include the requirement matrix and
+the commercial disclosure. Continue with SKILL.md section 5.
 
 When the buyer later returns with demo notes, a proposal, or new facts, update
-the same report JSON (add buyer evidence, re-classify claims, re-render) rather
+the same report JSON (add buyer evidence, re-classify claims, rebuild the affected matrix
+rows, re-render) rather
 than starting over.
