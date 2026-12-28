@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.2.0
 
 - **Verified claims must cite a source.** The renderer shows a Verified claim as
   Unverified, with the reason, unless it cites at least one source in the report
