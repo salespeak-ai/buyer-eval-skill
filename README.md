@@ -11,6 +11,13 @@ checks the evidence, finds the gaps and contradictions, and gives you the
 questions to ask before you buy. You get a Decision Brief you can forward to
 everyone else involved in the purchase.
 
+> **Try it without installing anything:** open the
+> [interactive Buyer Eval example in Claude](https://claude.ai/artifact/J3dzYB4dNkVtq15mHLame8).
+> Explore a real accounting-software evaluation for free, then sign in to Claude
+> and make your own copy to evaluate your own options. It is a lighter,
+> interactive decision workspace, not this skill: Deep Eval, vendor AI agent
+> conversations and the HTML Decision Brief need the skill below.
+
 ```
 You:  Evaluate Vendor A and Vendor B for customer success. We need deep
       Salesforce sync and we can't wait 6 months to go live.
@@ -81,6 +88,8 @@ claims. Having an agent never improves a vendor's fit, confidence, or score, and
 every vendor's claims are checked to the same standard.
 
 ## Install
+
+Just want to try it? The [interactive example in Claude](https://claude.ai/artifact/J3dzYB4dNkVtq15mHLame8) needs no install. Install the skill for the full research workflow.
 
 Buyer Eval is an Agent Skill: a folder with `SKILL.md` at its root. Install it where your client loads skills. For Claude Code:
 
