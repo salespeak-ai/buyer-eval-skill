@@ -386,6 +386,12 @@ class DisclosureTests(CliMixin, unittest.TestCase):
             for part in self.parts(render(data)[0]):
                 self.assertIn(rr.NO_DISCLOSURE, part)
 
+    def test_frontdoor_vendor_is_not_called_a_customer(self):
+        found = {"vendor": "Vendor A", "relationship": "salespeak_agent", "details": "Found through Frontdoor."}
+        for part in self.parts(render({**report(), "commercial_disclosures": [found]})[0]):
+            self.assertIn("(Runs its AI agent on Salespeak)", part)
+            self.assertNotIn("(Customer)", part)
+
     def test_incomplete_disclosure_rejected(self):
         for bad in ("none", ["x"], [{"vendor": "Vendor A"}], [{**AFFILIATE, "relationship": "friend"}]):
             with self.subTest(bad):

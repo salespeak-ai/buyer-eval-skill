@@ -57,7 +57,8 @@ BASIS_NEEDS = {"independent": "independent", "vendor_and_independent": "independ
 MATRIX_LABEL = {"aligned": "Aligned", "partial": "Partial", "conflict": "Conflict", "not_met": "Not met", "gap": "Gap"}
 RELATIONSHIP_LABEL = {"payment": "Payment", "sponsorship": "Sponsorship", "affiliate": "Affiliate",
                       "referral": "Referral", "partnership": "Partnership", "ownership": "Ownership",
-                      "customer": "Customer", "other": "Other"}
+                      "customer": "Customer",
+                      "salespeak_agent": "Runs its AI agent on Salespeak", "other": "Other"}
 NO_DISCLOSURE = ("No commercial relationship with the evaluated vendors was identified from the information "
                  "available for this evaluation.")
 
