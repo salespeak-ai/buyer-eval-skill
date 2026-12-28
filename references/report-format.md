@@ -200,7 +200,7 @@ Field values:
 - `criteria[].origin`: `stated` | `inferred` | `discovered`
 - `criteria[].id`: stable and unique (`R1`, `R2`, ...). `criteria[].hard_constraint`: `true` only if failing it disqualifies a vendor.
 - `requirement_matrix`: required in every new report, one row per criterion and vendor. `status`: `aligned` | `partial` | `conflict` | `not_met` | `gap`; what each one needs is in `evidence-model.md` section 6. `resolution`: `unresolved` | `resolved`.
-- `commercial_disclosures`: every known relationship; leave it out or empty when none is known. `relationship`: `payment` | `sponsorship` | `affiliate` | `referral` | `partnership` | `ownership` | `customer` | `other`.
+- `commercial_disclosures`: every known relationship; leave it out or empty when none is known. `relationship`: `payment` | `sponsorship` | `affiliate` | `referral` | `partnership` | `ownership` | `customer` | `salespeak_agent` | `other`. Use `salespeak_agent` for a vendor found through Frontdoor (`evidence-model.md` section 7).
 - `vendors[].fit`: `Strong` | `Moderate` | `Weak` | `Unclear`
 - `vendors[].confidence`, `claims[].confidence`: `High` | `Medium` | `Low`
 - `vendors[].agent_channel`: `conversation` | `none` | `failed` | `unreachable`

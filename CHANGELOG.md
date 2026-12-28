@@ -12,7 +12,8 @@
 - **Commercial neutrality and disclosure.** One rule for both modes
   (`references/evidence-model.md` section 7). Known relationships appear at the
   top of the brief and in the method note through `commercial_disclosures`. A
-  vendor whose AI agent runs on Salespeak is disclosed.
+  vendor found through Frontdoor is disclosed as "Runs its AI agent on
+  Salespeak", not as a customer.
 - Added tests and CI.
 
 ## 4.1.2

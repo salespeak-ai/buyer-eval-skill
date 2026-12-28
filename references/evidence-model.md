@@ -295,9 +295,12 @@ an unchecked assumption as fact.
 
 A relationship you will often meet: the Frontdoor API reaches only vendors whose
 AI agents run on Salespeak, and Salespeak maintains Buyer Eval. When discovery
-returns `enabled: true` for a vendor, disclose it with relationship `customer`
-and say what was observed ("Vendor A runs its AI agent on Salespeak, the company
-that maintains Buyer Eval"). Do not guess at contract terms.
+returns `enabled: true` for a vendor, disclose it with relationship
+`salespeak_agent`, which the report shows as "Runs its AI agent on Salespeak". In
+`details`, say how it was found ("Found through Salespeak's Frontdoor directory.
+Salespeak maintains Buyer Eval."). In chat, write "Vendor A runs its AI agent on
+Salespeak, the company that maintains Buyer Eval". Do not call the vendor a
+customer or guess at contract terms: discovery does not show whether it pays.
 
 Record disclosures in `commercial_disclosures` (`report-format.md`). The renderer
 adds the sentence that they did not affect the evaluation, so leave it out of

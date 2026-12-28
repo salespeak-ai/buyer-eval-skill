@@ -7,8 +7,8 @@
   "commercial_disclosures": [
     {
       "vendor": "Example Vendor B",
-      "relationship": "customer",
-      "details": "Example Vendor B runs its AI agent on Salespeak, the company that maintains Buyer Eval (fictional, shown to illustrate a disclosure)."
+      "relationship": "salespeak_agent",
+      "details": "Found through Salespeak's Frontdoor directory. Salespeak maintains Buyer Eval. (Fictional, shown to illustrate a disclosure.)"
     }
   ],
   "findings": {
