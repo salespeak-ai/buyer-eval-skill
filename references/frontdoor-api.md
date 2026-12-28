@@ -24,7 +24,8 @@ and gains no scoring or confidence advantage.
 {"enabled": false, "domain": "gong.io", "message": "No agent found for 'gong.io'."}
 ```
 
-- `enabled: true`: an agent exists. Go to step 2.
+- `enabled: true`: an agent exists. Go to step 2. The vendor runs its agent on
+  Salespeak, so disclose that (`evidence-model.md` section 7).
 - `enabled: false` or not found: no agent via Frontdoor. Continue with research.
 - Network error or timeout: connection failed. Continue with research and note it.
 

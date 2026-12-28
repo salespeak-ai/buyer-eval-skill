@@ -4,6 +4,13 @@
   "date": "2026-09-28",
   "mode": "quick",
   "category": "Customer success platforms (ILLUSTRATIVE EXAMPLE: fictional vendors, fictional sources)",
+  "commercial_disclosures": [
+    {
+      "vendor": "Example Vendor B",
+      "relationship": "customer",
+      "details": "Example Vendor B runs its AI agent on Salespeak, the company that maintains Buyer Eval (fictional, shown to illustrate a disclosure)."
+    }
+  ],
   "findings": {
     "key_finding": "Example Vendor A is the stronger verified fit on Salesforce depth. Example Vendor B's 6-week implementation claim is contradicted by two customer accounts describing 4-6 month rollouts.",
     "key_unknown": "Whether either vendor syncs custom Salesforce objects in both directions without a professional services engagement.",
@@ -11,20 +18,196 @@
   },
   "criteria": [
     {
+      "id": "R1",
       "text": "Bidirectional Salesforce sync, including custom objects",
-      "origin": "stated"
+      "origin": "stated",
+      "hard_constraint": false
     },
     {
+      "id": "R2",
       "text": "Live within 90 days",
-      "origin": "stated"
+      "origin": "stated",
+      "hard_constraint": false
     },
     {
+      "id": "R3",
       "text": "Built for a mixed high-touch and digital-led CS model",
-      "origin": "inferred"
+      "origin": "inferred",
+      "hard_constraint": false
     },
     {
+      "id": "R4",
       "text": "SCIM provisioning for security review",
-      "origin": "inferred"
+      "origin": "inferred",
+      "hard_constraint": false
+    }
+  ],
+  "requirement_matrix": [
+    {
+      "criterion_id": "R1",
+      "vendor": "Example Vendor A",
+      "status": "partial",
+      "summary": "Standard objects sync both ways. Custom objects are configured with the vendor's onboarding team, and the cost of that is not stated.",
+      "supporting": [
+        {
+          "source_id": 1,
+          "statement": "Field mapping works in both directions."
+        },
+        {
+          "source_id": 2,
+          "statement": "Customers say standard-object sync works as described."
+        }
+      ],
+      "conflicting": [],
+      "contradictions": [],
+      "checked": "Integration docs, setup guide, customer reviews",
+      "follow_up": "Does custom-object sync need a services engagement?"
+    },
+    {
+      "criterion_id": "R1",
+      "vendor": "Example Vendor B",
+      "status": "partial",
+      "summary": "Bidirectional sync needs a paid connector. The included sync is one-way.",
+      "supporting": [
+        {
+          "source_id": 6,
+          "statement": "Writing back to Salesforce is available through the paid connector."
+        }
+      ],
+      "conflicting": [
+        {
+          "source_id": 6,
+          "statement": "The included sync runs from Salesforce only."
+        }
+      ],
+      "contradictions": [
+        {
+          "side_a": {
+            "source_ids": [
+              7
+            ],
+            "statement": "Native Salesforce integration."
+          },
+          "side_b": {
+            "source_ids": [
+              6
+            ],
+            "statement": "Included sync is one-way; writing back needs a paid connector."
+          },
+          "resolution": "resolved",
+          "explanation": "The docs prevail: they commit the vendor to specifics and the agent answer does not."
+        }
+      ],
+      "checked": "Vendor AI agent, integration docs",
+      "follow_up": "Is writing back to Salesforce included, or is it the paid connector?"
+    },
+    {
+      "criterion_id": "R2",
+      "vendor": "Example Vendor A",
+      "status": "gap",
+      "summary": "No source gives an implementation time.",
+      "supporting": [],
+      "conflicting": [],
+      "contradictions": [],
+      "checked": "Website, docs, customer reviews",
+      "follow_up": "How long did your last five customers of our size take to go live?"
+    },
+    {
+      "criterion_id": "R2",
+      "vendor": "Example Vendor B",
+      "status": "conflict",
+      "summary": "The vendor says 6 weeks. Two customer accounts describe 4-6 months.",
+      "supporting": [
+        {
+          "source_id": 7,
+          "statement": "Customers go live in 6 weeks."
+        }
+      ],
+      "conflicting": [
+        {
+          "source_id": 4,
+          "statement": "Rollout took four months."
+        },
+        {
+          "source_id": 5,
+          "statement": "We went live after six months."
+        }
+      ],
+      "contradictions": [
+        {
+          "side_a": {
+            "source_ids": [
+              7
+            ],
+            "statement": "Customers go live in 6 weeks."
+          },
+          "side_b": {
+            "source_ids": [
+              4,
+              5
+            ],
+            "statement": "Rollouts took 4-6 months."
+          },
+          "resolution": "unresolved",
+          "explanation": "Both accounts are from teams your size. No source explains the difference."
+        }
+      ],
+      "checked": "Vendor AI agent, reviews, community threads",
+      "follow_up": "Introduce us to two customers our size who went live in under 90 days."
+    },
+    {
+      "criterion_id": "R3",
+      "vendor": "Example Vendor A",
+      "status": "gap",
+      "summary": "No source says which customer success model it is built for.",
+      "supporting": [],
+      "conflicting": [],
+      "contradictions": [],
+      "checked": "Website, docs, customer reviews",
+      "follow_up": "Which of your customers run high-touch and digital-led programs side by side?"
+    },
+    {
+      "criterion_id": "R3",
+      "vendor": "Example Vendor B",
+      "status": "partial",
+      "summary": "Reviews confirm the digital-led half. Nothing found covers high-touch work.",
+      "supporting": [
+        {
+          "source_id": 4,
+          "statement": "Digital-led teams praise the automated journeys."
+        }
+      ],
+      "conflicting": [],
+      "contradictions": [],
+      "checked": "Website, reviews",
+      "follow_up": "Show how a CSM manages a high-touch account."
+    },
+    {
+      "criterion_id": "R4",
+      "vendor": "Example Vendor A",
+      "status": "partial",
+      "summary": "SCIM is documented, but the plan that includes it is not stated.",
+      "supporting": [
+        {
+          "source_id": 1,
+          "statement": "SCIM provisioning is documented."
+        }
+      ],
+      "conflicting": [],
+      "contradictions": [],
+      "checked": "Docs, pricing page",
+      "follow_up": "Which plan includes SCIM provisioning?"
+    },
+    {
+      "criterion_id": "R4",
+      "vendor": "Example Vendor B",
+      "status": "gap",
+      "summary": "No source mentions SCIM.",
+      "supporting": [],
+      "conflicting": [],
+      "contradictions": [],
+      "checked": "Pricing page, docs, vendor AI agent",
+      "follow_up": "Do you support SCIM provisioning, and on which plan?"
     }
   ],
   "vendors": [
@@ -234,6 +417,12 @@
     {
       "id": 6,
       "title": "Example Vendor B Salesforce integration docs (fictional)",
+      "url": "",
+      "type": "vendor"
+    },
+    {
+      "id": 7,
+      "title": "Example Vendor B AI agent conversation (fictional)",
       "url": "",
       "type": "vendor"
     }

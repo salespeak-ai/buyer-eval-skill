@@ -168,6 +168,11 @@ Buyer Eval is maintained by [Salespeak](https://salespeak.ai), which also sells
 company-side AI products. Why we build tools for buyers, and what each one does
 with your data: [Salespeak for buyers](https://salespeak.ai/for-buyers/).
 
+No payment, sponsorship, affiliate or referral link, or customer relationship may
+affect which vendors are included, how evidence is classified, or how vendors are
+scored or ordered. Every known relationship is disclosed in the brief, including
+when a vendor runs its AI agent on Salespeak.
+
 ## Feedback
 
 [Open an issue](https://github.com/salespeak-ai/buyer-eval-skill/issues) for
