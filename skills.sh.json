@@ -1,0 +1,6 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "redirects": {
+    "buyer-eval": "buyer-eval-skill"
+  }
+}

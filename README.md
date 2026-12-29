@@ -92,6 +92,8 @@ Per project instead: clone into `.claude/skills/buyer-eval-skill`.
 
 Without git: download [`skill.zip`](https://github.com/salespeak-ai/buyer-eval-skill/releases/latest/download/skill.zip) from the latest release and unzip it into your skills folder (it unpacks to `buyer-eval-skill/`). To update a zip install, download it again; the in-skill updater only works on a git clone.
 
+For a fixed version, download [Buyer Eval by Salespeak v4.2.0](https://github.com/salespeak-ai/buyer-eval-skill/releases/download/v4.2.0/skill.zip).
+
 ## Use
 
 In Claude Code or the Claude desktop app, ask in plain language:
